@@ -31,9 +31,23 @@ test
 ## here-doc
 <img width="1475" alt="image" src="https://user-images.githubusercontent.com/83959536/192140906-d97de26d-ecb8-4408-999f-3d5566382202.png">
 
+### 1) 첫 번째 이후 히어독에서 SIGINT 로 종료되면 중간에 있는 파일들은 생성되지 않는다.
+즉, 히어독의 우선 순위가 가장 높고, 이것들이 정상 실행 되었을 때 처음 cmd 부터 실행된다. 
+```
+bash-3.2$ ls
+func_test
+bash-3.2$ cat << a | ls > 20 | ls> 10 | ls > 1 | cat << a
+> ad
+> ads
+> a
+>
+bash-3.2$ ls
+func_test
+```
+
 
 <details>
-<summary> <h2>execve 의 시간 지연, File open(output redirection)과의 속도 차이</h2> </summary>
+<summary> <h2>execve 의 시간 지연, Output redirection의 file open 과의 속도 차이</h2> </summary>
 <div markdown="1">
 
 ```
