@@ -18,3 +18,58 @@
 확인 된 노드들을 parsing linked list 에 넣는다.
 parsing linked list 는 이후에 command program 을 실행하기 위해 사용하게 된다.
 ```
+
+## Print parsing list
+```
+//print parsing list
+#include <stdio.h>
+static void 	print_parsing_list(t_parsing_list *l_parsing)
+{
+	t_simple_cmd	*head_cmd;
+	t_redir_chunk	*head_redir;
+
+	if (!l_parsing)
+		return ;
+
+	printf("\n\n*parsing list*\n\n");
+	while (l_parsing)
+	{
+		// simple cmd
+		if (l_parsing->l_simple_cmd)
+		{
+			head_cmd = l_parsing->l_simple_cmd;
+			while (head_cmd)
+			{
+				printf("****simple cmd****\n");
+				printf("simple cmd:		%s\n\n", head_cmd->str);
+				head_cmd = head_cmd->next;
+			}
+		}
+		// redirection
+		if (l_parsing->redir_iter)
+		{
+			// redirection input
+			head_redir = l_parsing->redir_iter->l_input;
+			while (head_redir)
+			{
+				printf("****Input_redirection****\n");
+				printf("redirection:		%s\n", head_redir->redir);
+				printf("file_path:		%s\n\n", head_redir->file_name);
+				head_redir = head_redir->next;
+			}
+			// redirection output
+			head_redir = l_parsing->redir_iter->l_output;
+			while (head_redir)
+			{
+				printf("****Output_redirection****\n");
+				printf("redirection:		%s\n", head_redir->redir);
+				printf("file_path:		%s\n\n", head_redir->file_name);
+				head_redir = head_redir->next;
+			}
+		}
+		if (l_parsing->next)
+			printf("------------------ next -------------- \n\n");	
+		l_parsing = l_parsing->next;
+	}
+}
+```
